@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>📞 Extensions Directory</title>
+<link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #020617;
+    --primary: #dc2626;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #1e293b;
+}
+
+/* Tema claro */
+body.light {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --primary: #dc2626;
+    --text: #020617;
+    --muted: #475569;
+    --border: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        circle at top,
+        #ef4444,
+        #991b1b,
+        #450a0a
+    );
+    color: var(--text);
+    transition: background .4s ease, color .3s ease;
+}
+/* Container */
+.container {
+    max-width: 1300px;
+    margin: 60px auto;
+    padding: 32px;
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.35),
+        0 10px 20px rgba(0,0,0,.25);
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.6s ease;
+}
+body.light .container {
+    background: #ffffff;
+    box-shadow:
+        0 40px 80px rgba(0,0,0,.18),
+        0 10px 20px rgba(0,0,0,.12);
+}
+/* Papel */
+.page-content {
+    width: 100%;
+    max-width: 1300px;
+    background: var(--bg-dark);
+    color: var(--text-dark);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.35),
+        0 10px 20px rgba(0,0,0,.25);
+    animation: slideIn .5s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    max-width: 220px;
+}
+
+/* Título */
+h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Campo de busca */
+#myInput {
+    width: 100%;
+    padding: 14px 8px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    margin-bottom: 24px;
+    transition: background .3s ease, color .3s ease, border .3s ease, box-shadow .3s ease;
+}
+
+#myInput::placeholder {
+    color: var(--muted);
+}
+
+#myInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(220,38,38,.35);
+}
+
+/* Tabela */
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+thead {
+    background: var(--card);
+    transition: background .3s ease;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-size: .9rem;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background .25s ease, transform .25s ease;
+}
+
+/* Hover moderno */
+tbody tr {
+    background: transparent;
+    transition: background .25s ease, transform .25s ease;
+}
+
+tbody tr:hover {
+    background: rgba(220,38,38,.08);
+    transform: scale(1.01);
+}
+
+tbody tr:hover td {
+    color: var(--primary);
+    transition: color .25s ease;
+}
+
+body.light tbody tr:hover {
+    background: rgba(220,38,38,.12);
+}
+/* Mobile */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 1.8rem;
+    }
+}
+.title-magnetic {
+    text-align: center;
+    font-size: 2.6rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--text);
+}
+
+.title-magnetic span {
+    display: inline-block;
+    transition: color .15s ease;
+}
+.theme-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.theme-toggle button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+
+.theme-toggle button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.theme-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 90px;
+    height: 42px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 34px;
+    width: 34px;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--card);
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.switch input:checked + .slider::before {
+    transform: translate(48px, -50%);
+}
+
+.icon {
+    font-size: 18px;
+    z-index: 2;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider .moon {
+    opacity: 0.3;
+}
+
+.switch input:checked + .slider .sun {
+    opacity: 1;
+}
+
+.switch input:not(:checked) + .slider .moon {
+    opacity: 1;
+}
+
+.switch input:not(:checked) + .slider .sun {
+    opacity: 0.3;
+}
+</style>
+</head>
+<body>
+<div class="theme-toggle">
+  <label class="switch">
+    <input type="checkbox" id="themeSwitch" onchange="toggleTheme()">
+    <span class="slider">
+      <span class="icon moon">☾</span>
+      <span class="icon sun">☀︎</span>
+    </span>
+  </label>
+</div>
+<div class="container">
+<div class="logo">
+  <a href="https://github.com/LuisFernando889" target="_blank">
+    <img src="assets/logo.png" alt="Logo do Projeto">
+  </a>
+</div>
+<h2 class="title-magnetic">Extensions Directory</h2>
+<input id="myInput" onkeyup="filterTable()" placeholder="__Pesquisar por nome, departamento, filial ou e-mail__" type="text"/>
+<div class="table-wrapper">
+<table id="myTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>Departament</th>
+<th>Extension</th>
+<th>Filial</th>
+<th>E-mail</th>
+</tr>
+</thead>
+<tbody><tr>
+</tr></tbody>
+</table>
+</div>
+</div>
+<script>
+function filterTable() {
+    const input = document.getElementById("myInput");
+    const filter = input.value.toUpperCase();
+    const table = document.getElementById("myTable");
+    const tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let show = false;
+        const tds = tr[i].getElementsByTagName("td");
+
+        for (let j = 0; j < tds.length; j++) {
+            if (tds[j]) {
+                const txtValue = tds[j].textContent || tds[j].innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    show = true;
+                    break;
+                }
+            }
+        }
+        tr[i].style.display = show ? "" : "none";
+    }
+}
+const title = document.querySelector(".title-magnetic");
+const text = title.innerText;
+title.innerHTML = "";
+
+[...text].forEach(char => {
+    const span = document.createElement("span");
+    span.textContent = char === " " ? "\u00A0" : char;
+    title.appendChild(span);
+});
+
+title.addEventListener("mousemove", e => {
+    const spans = title.querySelectorAll("span");
+
+    spans.forEach(span => {
+        const rect = span.getBoundingClientRect();
+        const dist = Math.abs(e.clientX - (rect.left + rect.width / 2));
+
+        if (dist < 40) {
+            span.style.color = "var(--primary)";
+        } else {
+            span.style.color = "var(--text)";
+        }
+    });
+});
+
+title.addEventListener("mouseleave", () => {
+    title.querySelectorAll("span").forEach(span => {
+        span.style.color = "var(--text)";
+    });
+});
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+</script>
+</body>
+</html>
